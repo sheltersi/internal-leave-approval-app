@@ -15,16 +15,29 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            LeaveTypeSeeder::class,
         ]);
 
-         User::factory()->create([
+        // Create admin/manager user
+        $admin = User::factory()->create([
+            'name' => 'Manager User',
+            'email' => 'manager@example.com',
+            'role' => 'admin',
+        ]);
+
+        // Create regular employee
+        User::factory()->create([
+            'name' => 'Test Employee',
+            'email' => 'test@example.com',
+            'role' => 'employee',
+        ]);
+
+        // Create another employee
+        User::factory()->create([
             'name' => 'Test User',
             'email' => 'sher@gmail.com',
+            'role' => 'employee',
         ]);
     }
 }

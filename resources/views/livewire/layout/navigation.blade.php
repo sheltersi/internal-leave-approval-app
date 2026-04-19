@@ -33,6 +33,18 @@ new class extends Component
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    @auth
+                        <x-nav-link :href="route('leave.balances')" :active="request()->routeIs('leave.*')" wire:navigate>
+                            {{ __('Leave') }}
+                        </x-nav-link>
+
+                        @if (auth()->user()->isManager())
+                            <x-nav-link :href="route('leave.approvals')" :active="request()->routeIs('leave.approvals')" wire:navigate>
+                                {{ __('Approvals') }}
+                            </x-nav-link>
+                        @endif
+                    @endauth
                 </div>
             </div>
 
@@ -84,6 +96,16 @@ new class extends Component
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('leave.balances')" :active="request()->routeIs('leave.*')" wire:navigate>
+                {{ __('Leave') }}
+            </x-responsive-nav-link>
+
+            @if (auth()->user()?->isManager())
+                <x-responsive-nav-link :href="route('leave.approvals')" :active="request()->routeIs('leave.approvals')" wire:navigate>
+                    {{ __('Approvals') }}
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->
