@@ -114,7 +114,7 @@ new #[Layout('layouts.app')] class extends Component
     }
 }; ?>
 
-<div wire:poll.30s="loadStats" class="py-6">
+<div wire:poll.10s="loadStats" x-data="{ init() { window.Livewire?.on('refresh-dashboard', () => $wire.loadStats()) } }" x-init="init()" class="py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Welcome Section -->
         <div class="mb-6">

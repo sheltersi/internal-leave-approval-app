@@ -74,10 +74,10 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <p class="text-sm font-medium text-gray-500">Approved</p>
-                            <p class="text-3xl font-bold text-emerald-600">{{ $approvedCount }}</p>
+                            <p class="text-3xl font-bold text-teal-600">{{ $approvedCount }}</p>
                         </div>
-                        <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
-                            <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                         </div>
@@ -191,7 +191,7 @@
                         <div class="px-6 py-4 flex items-center justify-between">
                             <div class="flex items-center gap-4">
                                 <div class="w-10 h-10 rounded-lg flex items-center justify-center
-                                    @if($request->status === 'approved') bg-emerald-100 text-emerald-600
+                                    @if($request->status === 'approved') bg-teal-100 text-teal-600
                                     @elseif($request->status === 'rejected') bg-red-100 text-red-600
                                     @else bg-amber-100 text-amber-600
                                     @endif">
@@ -216,7 +216,7 @@
                             </div>
                             <div class="text-right">
                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-                                    @if($request->status === 'approved') bg-emerald-100 text-emerald-800
+                                    @if($request->status === 'approved') bg-teal-100 text-teal-800
                                     @elseif($request->status === 'rejected') bg-red-100 text-red-800
                                     @else bg-amber-100 text-amber-800
                                     @endif">
@@ -268,7 +268,7 @@
                                 <div class="w-full bg-gray-200 rounded-full h-2">
                                     @php
                                         $percentage = $balance->allocated_days > 0 ? ($balance->used_days / $balance->allocated_days) * 100 : 0;
-                                        $color = $percentage >= 90 ? 'bg-red-500' : ($percentage >= 75 ? 'bg-amber-500' : 'bg-emerald-500');
+                                        $color = $percentage >= 90 ? 'bg-red-500' : ($percentage >= 75 ? 'bg-amber-500' : 'bg-teal-500');
                                     @endphp
                                     <div class="{{ $color }} h-2 rounded-full transition-all duration-300" style="width: {{ $percentage }}%"></div>
                                 </div>

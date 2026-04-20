@@ -1,3 +1,71 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Custom SweetAlert Animations */
+.animate__fadeInUp {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+.animate__fadeOutDown {
+    animation: fadeOutDown 0.3s ease-in;
+}
+
+.animate__shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOutDown {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* Custom modal styling */
+.swal2-popup {
+    border-radius: 16px !important;
+    padding: 24px !important;
+}
+
+.swal2-title {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    color: #1f2937 !important;
+}
+
+.swal2-html-container {
+    color: #6b7280 !important;
+    font-size: 0.95rem !important;
+}
+
+.swal2-icon {
+    margin: 16px auto 8px !important;
+}
+
+.swal2-confirm {
+    border-radius: 8px !important;
+    padding: 10px 24px !important;
+    font-weight: 500 !important;
+}

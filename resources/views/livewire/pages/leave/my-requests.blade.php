@@ -70,7 +70,7 @@ new #[Layout('layouts.app')] class extends Component
 
         $request->delete();
 
-        $this->dispatch('showSuccess', 'Leave request cancelled successfully.');
+        $this->js('if(window.AndroidBridge){window.AndroidBridge.showSuccess("Leave request cancelled successfully.")}else{alert("Leave request cancelled successfully.")}');
         $this->loadRequests();
     }
 

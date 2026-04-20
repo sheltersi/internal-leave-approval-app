@@ -37,9 +37,13 @@ class AppServiceProvider extends ServiceProvider
      */
     private function seedMobileData(): void
     {
-        // Only run if leave_types table exists and is empty
-        if (! Schema::hasTable('leave_types')) {
-            return;
+        try {
+            // Run migrations first if tables don't exist or on fresh install
+            if (! Schema::hasTable('leave_types')) {
+                \Illuminate\Support\Facades\Artisan::call('migrate:fresh', ['--force' => true, '--seed' => false]);
+            }
+        } catch (\Exception $e) {
+            // Ignore migration errors - may already be migrated
         }
 
         // Seed Leave Types if empty

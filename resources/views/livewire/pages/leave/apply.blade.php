@@ -109,7 +109,7 @@ new #[Layout('layouts.app')] class extends Component
             ->first();
 
         if ($balance && $balance->remaining_days < $this->days_requested) {
-            $this->dispatch('showError', 'Insufficient leave balance for this leave type.');
+            $this->js('if(window.showAlert){window.showAlert("error","Insufficient Balance","You do not have enough leave balance for this request.")}else{alert("Insufficient leave balance")}');
 
             return;
         }
@@ -128,7 +128,7 @@ new #[Layout('layouts.app')] class extends Component
             $balance->useDays($this->days_requested);
         }
 
-        $this->dispatch('showSuccess', 'Leave request submitted successfully!');
+        $this->js('if(window.showAlert){window.showAlert("success","Request Submitted!","Your leave request has been submitted for approval.");setTimeout(()=>window.location.href="/dashboard",1500)}else{alert("Leave request submitted!");setTimeout(()=>window.location.href="/dashboard",1500)}');
 
         $this->reset(['leave_type_id', 'start_date', 'end_date', 'reason', 'days_requested']);
         $this->loadBalances();
@@ -175,7 +175,7 @@ new #[Layout('layouts.app')] class extends Component
 
         <!-- Application Form -->
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <form wire:submit="submit" class="space-y-6">
+            <form wire:submit="submit" x-data @submit.window="if ($event.detail?.component === $data.$instance_id) { $data.submit() }" class="space-y-6" x-ref="leaveForm">
                 <!-- Leave Type -->
                 <div>
                     <label for="leave_type_id" class="block text-sm font-medium text-gray-700">Leave Type</label>
