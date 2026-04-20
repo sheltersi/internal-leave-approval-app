@@ -19,5 +19,8 @@
     },
     "imports": {
         "#nativephp": "./vendor/nativephp/mobile/resources/dist/native.js"
+    },
+    "dependencies": {
+        "sweetalert2": "^11.26.24"
     }
 }
